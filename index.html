@@ -13,7 +13,7 @@ header{background:linear-gradient(120deg,#102b56,#2563eb);color:white;padding:20
 .wrap{max-width:1050px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-7px}
 .stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 14px #16345b0a}
 .stat{padding:13px}.stat small{color:var(--muted);display:block}.stat strong{font-size:20px;display:block;margin-top:5px}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}
+nav{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:17px 0}
 nav button{border:1px solid var(--line);background:white;color:#40516b;border-radius:12px;padding:11px 5px;font-weight:650}
 nav button.active{background:#e8f0ff;border-color:#9dbbfa;color:#174da7}
 .panel{padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px}
@@ -29,26 +29,26 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;b
 .hidden{display:none}.notice{background:#fff8e6;border:1px solid #f1dfad;color:#765313;border-radius:11px;padding:11px;font-size:13px;margin-bottom:13px}
 .empty{padding:20px;text-align:center;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 28px}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:11px;padding:10px 2px}.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:13px}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}nav{grid-template-columns:repeat(7,1fr)}nav button{font-size:11px;padding:10px 2px}.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:13px}}
 </style>
 </head>
 <body>
 <header><div class="brand">NGỌC ĐẮC MOBILE</div><div class="sub">HỆ THỐNG QUẢN LÝ CỬA HÀNG • OFFLINE</div></header>
 <main class="wrap">
-<div class="notice"><b>Bản khởi đầu:</b> dữ liệu được lưu trên thiết bị đang sử dụng. Windows và iPhone/iPad chưa tự đồng bộ với nhau. Hãy xuất bản sao lưu thường xuyên.</div>
+<div class="notice"><b>Phiên bản 2.1:</b> dữ liệu được lưu trên thiết bị đang sử dụng. Windows và iPhone/iPad chưa tự đồng bộ với nhau. Hãy xuất bản sao lưu thường xuyên.</div>
 <section class="stats">
  <div class="stat"><small>Mặt hàng trong kho</small><strong id="stockCount">0</strong></div>
  <div class="stat"><small>Giá trị vốn tồn kho</small><strong id="stockValue">0 đ</strong></div>
  <div class="stat"><small>Doanh thu ghi nhận</small><strong id="revenue">0 đ</strong></div>
 </section>
 <nav>
- <button class="active" data-tab="overview">Tổng quan</button><button data-tab="inventory">Hàng hóa</button><button data-tab="sales">Bán hàng</button><button data-tab="partners">Đối tác</button>
+ <button class="active" data-tab="overview">Tổng quan</button><button data-tab="inventory">Hàng hóa</button><button data-tab="sales">Bán hàng</button><button data-tab="debts">Công nợ</button><button data-tab="repairs">Bảo hành / Sửa chữa</button><button data-tab="finance">Thu chi / Lãi</button><button data-tab="partners">Đối tác</button>
 </nav>
 <section id="overview" class="tab">
  <div class="panel"><h2>Trung tâm nghiệp vụ</h2><div class="grid">
   <div class="tile" style="padding:13px"><b>📦 Nhập hàng</b><div class="muted">Ghi nhận máy và IMEI</div></div>
   <div class="tile" style="padding:13px"><b>🧾 Bán hàng</b><div class="muted">Lập phiếu bán, tính lãi</div></div>
-  <div class="tile" style="padding:13px"><b>👥 Đối tác</b><div class="muted">Khách hàng, nhà cung cấp</div></div>
+  <div class="tile" style="padding:13px"><b>👥 Đối tác</b><div class="muted">Khách hàng, nhà cung cấp</div></div><div class="tile" style="padding:13px"><b>💳 Công nợ</b><div class="muted">Khách nợ, đã trả, còn phải thu</div></div>
   <div class="tile" style="padding:13px"><b>💾 Sao lưu</b><div class="muted">Xuất/nhập dữ liệu</div></div>
  </div></div>
  <div class="panel"><div class="toolbar"><h2>Giao dịch gần đây</h2><span class="pill">Lưu trên thiết bị</span></div><div id="recent" class="empty">Chưa có giao dịch.</div></div>
@@ -75,17 +75,95 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 28px}
  </div><div class="field"><label>Ghi chú</label><textarea name="note"></textarea></div><button class="primary">Xác nhận bán hàng</button></form></div>
  <div class="panel"><h2>Lịch sử bán hàng</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Sản phẩm / khách</th><th>Giá bán</th><th>Lãi gộp</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
 </section>
+<section id="debts" class="tab hidden">
+ <div class="panel"><h2>Tổng hợp công nợ khách hàng</h2><div class="stats" style="margin:0">
+  <div class="stat"><small>Tổng tiền ghi nợ</small><strong id="debtTotal">0 đ</strong></div>
+  <div class="stat"><small>Đã thanh toán</small><strong id="debtPaid">0 đ</strong></div>
+  <div class="stat"><small>Còn phải thu</small><strong id="debtRemain">0 đ</strong></div>
+ </div></div>
+ <div class="panel"><h2>Ghi nhận khoản khách nợ</h2><p class="muted">Dùng cho khách lấy máy / linh kiện trước và thanh toán sau. Phiếu bán hàng trả thiếu cũng tự động xuất hiện tại đây.</p>
+ <form id="debtForm"><div class="grid">
+  <div class="field"><label>Tên khách hàng *</label><input name="customer" required placeholder="Tên khách"></div>
+  <div class="field"><label>Số điện thoại</label><input name="phone" inputmode="tel"></div>
+  <div class="field"><label>Nội dung / hàng hóa *</label><input name="description" required placeholder="Ví dụ: iPhone 15 Pro 256GB"></div>
+  <div class="field"><label>Tổng tiền cần thanh toán (đ) *</label><input name="total" type="number" min="1" required></div>
+  <div class="field"><label>Đã trả trước (đ)</label><input name="initialPaid" type="number" min="0" value="0"></div>
+  <div class="field"><label>Ngày hẹn thanh toán</label><input name="dueDate" type="date"></div>
+ </div><div class="field"><label>Ghi chú</label><textarea name="note" placeholder="Thỏa thuận thanh toán, ghi chú..."></textarea></div><button class="primary">Lưu khoản công nợ</button></form></div>
+ <div class="panel"><h2>Ghi nhận khách thanh toán</h2><form id="paymentForm"><div class="grid">
+  <div class="field"><label>Chọn khoản công nợ *</label><select name="debtId" id="paymentDebt" required></select></div>
+  <div class="field"><label>Số tiền khách trả (đ) *</label><input name="amount" type="number" min="1" required></div>
+  <div class="field"><label>Ngày nhận tiền</label><input name="date" type="date" id="paymentDate"></div>
+  <div class="field"><label>Hình thức</label><select name="method"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Khác</option></select></div>
+ </div><div class="field"><label>Ghi chú</label><input name="note" placeholder="Mã giao dịch / nội dung"></div><button class="primary">Xác nhận đã thu tiền</button></form></div>
+ <div class="panel"><div class="toolbar"><h2>Danh sách công nợ</h2><input id="debtSearch" placeholder="Tìm tên / số điện thoại" style="max-width:240px"></div>
+ <div class="tablewrap"><table><thead><tr><th>Khách hàng / nội dung</th><th>Tổng nợ</th><th>Đã trả</th><th>Còn nợ</th><th>Hẹn trả / trạng thái</th></tr></thead><tbody id="debtsRows"></tbody></table></div></div>
+ <div class="panel"><h2>Lịch sử thu tiền</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Khách hàng</th><th>Số tiền</th><th>Hình thức</th><th>Ghi chú</th></tr></thead><tbody id="paymentsRows"></tbody></table></div>
+ <div class="actions"><button class="secondary" id="exportDebts">Xuất công nợ CSV</button></div></div>
+</section>
+<section id="repairs" class="tab hidden">
+ <div class="panel"><h2>Tiếp nhận sửa chữa / bảo hành</h2><form id="repairForm"><div class="grid">
+  <div class="field"><label>Tên khách hàng *</label><input name="customer" required></div><div class="field"><label>Số điện thoại</label><input name="phone" inputmode="tel"></div>
+  <div class="field"><label>Thiết bị *</label><input name="device" required placeholder="iPhone 14 Pro Max"></div><div class="field"><label>IMEI / Serial</label><input name="imei"></div>
+  <div class="field"><label>Loại tiếp nhận</label><select name="type"><option>Sửa chữa</option><option>Bảo hành</option><option>Đổi trả</option></select></div>
+  <div class="field"><label>Ngày hẹn trả</label><input name="dueDate" type="date"></div>
+  <div class="field"><label>Chi phí dự kiến (đ)</label><input name="price" type="number" min="0" value="0"></div>
+  <div class="field"><label>Đã thu (đ)</label><input name="paid" type="number" min="0" value="0"></div>
+  <div class="field"><label>Trạng thái</label><select name="status"><option>Mới tiếp nhận</option><option>Đang kiểm tra</option><option>Đang sửa</option><option>Chờ linh kiện</option><option>Hoàn thành</option><option>Đã trả khách</option><option>Không sửa được</option></select></div>
+ </div><div class="field"><label>Mô tả lỗi / nội dung xử lý</label><textarea name="description"></textarea></div><button class="primary">Lưu phiếu tiếp nhận</button></form></div>
+ <div class="panel"><h2>Danh sách sửa chữa / bảo hành / đổi trả</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Khách / thiết bị</th><th>Loại / nội dung</th><th>Chi phí</th><th>Trạng thái</th><th>Cập nhật</th></tr></thead><tbody id="repairsRows"></tbody></table></div><div class="actions"><button class="secondary" id="exportRepairs">Xuất phiếu CSV</button></div></div>
+</section>
+<section id="finance" class="tab hidden">
+ <div class="panel"><h2>Tổng hợp thu chi & lợi nhuận</h2><div class="stats" style="margin:0">
+  <div class="stat"><small>Tổng tiền đã thu</small><strong id="cashIn">0 đ</strong></div><div class="stat"><small>Tổng chi phí</small><strong id="cashOut">0 đ</strong></div><div class="stat"><small>Thu ròng</small><strong id="netCash">0 đ</strong></div>
+  <div class="stat"><small>Doanh thu bán máy</small><strong id="salesRevenue">0 đ</strong></div><div class="stat"><small>Lãi gộp bán máy</small><strong id="grossProfit">0 đ</strong></div><div class="stat"><small>Lãi sau chi phí</small><strong id="netProfit">0 đ</strong></div>
+ </div><p class="muted">Lãi sau chi phí = lãi gộp bán máy trừ các khoản chi đã ghi nhận. Tiền thu gồm các lần khách thanh toán công nợ.</p></div>
+ <div class="panel"><h2>Ghi nhận khoản chi</h2><form id="expenseForm"><div class="grid"><div class="field"><label>Nội dung chi *</label><input name="description" required placeholder="Tiền thuê nhà, linh kiện, vận chuyển..."></div><div class="field"><label>Số tiền (đ) *</label><input name="amount" type="number" min="1" required></div><div class="field"><label>Ngày chi</label><input name="date" id="expenseDate" type="date"></div><div class="field"><label>Nhóm chi</label><select name="category"><option>Nhập linh kiện</option><option>Thuê mặt bằng</option><option>Điện nước</option><option>Vận chuyển</option><option>Quảng cáo</option><option>Lương nhân viên</option><option>Chi phí khác</option></select></div><div class="field"><label>Hình thức</label><select name="method"><option>Tiền mặt</option><option>Chuyển khoản</option><option>Khác</option></select></div></div><div class="field"><label>Ghi chú</label><input name="note"></div><button class="primary">Lưu khoản chi</button></form></div>
+ <div class="panel"><h2>Lịch sử chi phí</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Nội dung</th><th>Nhóm</th><th>Số tiền</th><th>Hình thức</th></tr></thead><tbody id="expensesRows"></tbody></table></div><div class="actions"><button class="secondary" id="exportFinance">Xuất thu chi CSV</button></div></div>
+</section>
 <section id="partners" class="tab hidden">
  <div class="panel"><h2>Thêm đối tác</h2><form id="partnerForm"><div class="grid"><div class="field"><label>Tên đối tác *</label><input name="name" required></div><div class="field"><label>Số điện thoại</label><input name="phone" inputmode="tel"></div><div class="field"><label>Loại</label><select name="type"><option>Khách hàng</option><option>Nhà cung cấp</option><option>Đối tác sửa chữa</option></select></div></div><button class="primary">Lưu đối tác</button></form></div>
  <div class="panel"><h2>Danh sách đối tác</h2><div class="tablewrap"><table><thead><tr><th>Tên</th><th>Điện thoại</th><th>Loại</th></tr></thead><tbody id="partnersRows"></tbody></table></div></div>
 </section>
-<footer>NGỌC ĐẮC MOBILE • Bản khởi đầu quản lý offline</footer>
+<footer>NGỌC ĐẮC MOBILE • Phiên bản 2.1 • đã vá lỗi tương thích và lưu dữ liệu</footer>
 </main>
 <script>
 const KEY='ndm_offline_v1';
+const uid=()=>((globalThis.crypto&&typeof globalThis.crypto.randomUUID==='function')
+ ? globalThis.crypto.randomUUID()
+ : 'ndm-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11));
 let db=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[],partners:[]}}catch(e){return{products:[],sales:[],partners:[]}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function normalize(x){
+ x=x&&typeof x==='object'?x:{};
+ x.products=Array.isArray(x.products)?x.products:[];
+ x.sales=Array.isArray(x.sales)?x.sales:[];
+ x.partners=Array.isArray(x.partners)?x.partners:[];
+ x.debts=Array.isArray(x.debts)?x.debts:[];
+ x.payments=Array.isArray(x.payments)?x.payments:[];
+ x.repairs=Array.isArray(x.repairs)?x.repairs:[];
+ x.expenses=Array.isArray(x.expenses)?x.expenses:[];
+ // Migrate older sales into the debt ledger, preserving the amount already collected.
+ x.sales.forEach(s=>{
+  if(!x.debts.some(d=>d.saleId===s.id)){
+   const paid=Math.max(0,Number(s.paid)||0);
+   x.debts.push({id:'sale-'+s.id,saleId:s.id,customer:s.customer||'Khách lẻ',phone:s.phone||'',description:s.name||'Phiếu bán hàng',total:Number(s.price)||0,dueDate:'',note:s.note||'',date:s.date||new Date().toISOString(),payments:paid?[{id:'initial-'+s.id,amount:paid,date:s.date||new Date().toISOString(),method:'Tiền khách trả khi mua',note:'Đã thu lúc lập phiếu bán'}]:[]});
+  }
+ });
+ return x;
+}
+function load(){
+ try{return normalize(JSON.parse(window.localStorage.getItem(KEY))||{})}
+ catch(e){return normalize({})}
+}
+function save(){
+ try{
+  window.localStorage.setItem(KEY,JSON.stringify(db));
+  render();
+ }catch(e){
+  render();
+  alert('Không thể lưu tự động trên trình duyệt này. Hãy tải bản sao lưu JSON ngay để tránh mất dữ liệu.');
+ }
+}
 const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' đ';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
@@ -98,21 +176,80 @@ function render(){
  const sel=document.getElementById('saleProduct');let old=sel.value;sel.innerHTML='<option value="">-- Chọn sản phẩm --</option>'+available.map(p=>`<option value="${p.id}">${esc(p.name)} ${p.imei?'• '+esc(p.imei):''} — ${money(p.price)}</option>`).join('');if(available.some(p=>p.id===old))sel.value=old;
  document.getElementById('salesRows').innerHTML=db.sales.length?db.sales.slice().reverse().map(s=>`<tr><td>${new Date(s.date).toLocaleDateString('vi-VN')}</td><td><b>${esc(s.name)}</b><br>${esc(s.customer||'Khách lẻ')}</td><td>${money(s.price)}</td><td>${money(s.price-s.cost)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Chưa có phiếu bán.</td></tr>';
  document.getElementById('partnersRows').innerHTML=db.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.type)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Chưa có đối tác.</td></tr>';
+ const allDebts=db.debts;
+ const debtTotal=allDebts.reduce((a,d)=>a+Number(d.total||0),0);
+ const debtPaid=allDebts.reduce((a,d)=>a+(d.payments||[]).reduce((b,p)=>b+Number(p.amount||0),0),0);
+ const debtRemain=allDebts.reduce((a,d)=>a+Math.max(0,Number(d.total||0)-(d.payments||[]).reduce((b,p)=>b+Number(p.amount||0),0)),0);
+ document.getElementById('debtTotal').textContent=money(debtTotal);
+ document.getElementById('debtPaid').textContent=money(debtPaid);
+ document.getElementById('debtRemain').textContent=money(debtRemain);
+ const search=(document.getElementById('debtSearch')?.value||'').toLowerCase();
+ const visible=allDebts.filter(d=>(d.customer+' '+d.phone+' '+d.description).toLowerCase().includes(search));
+ document.getElementById('debtsRows').innerHTML=visible.length?visible.slice().reverse().map(d=>{
+  const paid=(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0),remain=Math.max(0,Number(d.total||0)-paid);
+  const overdue=remain>0&&d.dueDate&&d.dueDate<new Date().toISOString().slice(0,10);
+  return `<tr><td><b>${esc(d.customer)}</b><br><small>${esc(d.phone||'')} • ${esc(d.description)}</small></td><td>${money(d.total)}</td><td>${money(paid)}</td><td><b>${money(remain)}</b></td><td>${d.dueDate?new Date(d.dueDate+'T00:00:00').toLocaleDateString('vi-VN'):'Chưa hẹn'}<br><span class="pill">${remain===0?'Đã thanh toán':overdue?'Quá hạn':'Còn nợ'}</span></td></tr>`;
+ }).join(''):'<tr><td colspan="5" class="empty">Không có khoản công nợ phù hợp.</td></tr>';
+ const paySelect=document.getElementById('paymentDebt'),oldDebt=paySelect.value;
+ const openDebts=allDebts.filter(d=>Number(d.total)>(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0));
+ paySelect.innerHTML='<option value="">-- Chọn khách / khoản nợ --</option>'+openDebts.map(d=>{let rem=Number(d.total)-(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);return `<option value="${d.id}">${esc(d.customer)} • ${esc(d.description)} — còn ${money(rem)}</option>`}).join('');
+ if(openDebts.some(d=>d.id===oldDebt))paySelect.value=oldDebt;
+ const payRows=allDebts.flatMap(d=>(d.payments||[]).map(p=>({...p,customer:d.customer,description:d.description}))).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ document.getElementById('paymentsRows').innerHTML=payRows.length?payRows.map(p=>`<tr><td>${new Date(p.date).toLocaleDateString('vi-VN')}</td><td><b>${esc(p.customer)}</b><br><small>${esc(p.description)}</small></td><td>${money(p.amount)}</td><td>${esc(p.method||'')}</td><td>${esc(p.note||'')}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Chưa có lần thanh toán nào.</td></tr>';
  const recent=db.sales.slice(-5).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(s=>`<p><b>${esc(s.name)}</b> — ${money(s.price)} <span class="muted">(${new Date(s.date).toLocaleDateString('vi-VN')})</span></p>`).join(''):'Chưa có giao dịch.';
+ const repairRows=db.repairs.slice().reverse();
+ document.getElementById('repairsRows').innerHTML=repairRows.length?repairRows.map(r=>`<tr><td>${new Date(r.date).toLocaleDateString('vi-VN')}</td><td><b>${esc(r.customer)}</b><br>${esc(r.phone||'')}<br>${esc(r.device)} ${r.imei?'• '+esc(r.imei):''}</td><td><b>${esc(r.type)}</b><br>${esc(r.description||'')}</td><td>${money(r.price)}<br><small>Đã thu: ${money(r.paid)}</small></td><td><span class="pill">${esc(r.status)}</span>${r.dueDate?'<br><small>Hẹn: '+new Date(r.dueDate+'T00:00:00').toLocaleDateString('vi-VN')+'</small>':''}</td><td><select onchange="updateRepair('${r.id}',this.value)">${['Mới tiếp nhận','Đang kiểm tra','Đang sửa','Chờ linh kiện','Hoàn thành','Đã trả khách','Không sửa được'].map(v=>`<option ${r.status===v?'selected':''}>${v}</option>`).join('')}</select></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Chưa có phiếu sửa chữa / bảo hành.</td></tr>';
+ const cashIn=db.debts.reduce((a,d)=>a+(d.payments||[]).reduce((b,p)=>b+Number(p.amount||0),0),0)+db.repairs.reduce((a,r)=>a+Number(r.paid||0),0);
+ const cashOut=db.expenses.reduce((a,e)=>a+Number(e.amount||0),0);
+ const gross=db.sales.reduce((a,s)=>a+Number(s.price||0)-Number(s.cost||0),0);
+ document.getElementById('cashIn').textContent=money(cashIn);document.getElementById('cashOut').textContent=money(cashOut);document.getElementById('netCash').textContent=money(cashIn-cashOut);
+ document.getElementById('salesRevenue').textContent=money(db.sales.reduce((a,s)=>a+Number(s.price||0),0));document.getElementById('grossProfit').textContent=money(gross);document.getElementById('netProfit').textContent=money(gross-cashOut);
+ document.getElementById('expensesRows').innerHTML=db.expenses.length?db.expenses.slice().reverse().map(e=>`<tr><td>${new Date(e.date).toLocaleDateString('vi-VN')}</td><td><b>${esc(e.description)}</b><br><small>${esc(e.note||'')}</small></td><td>${esc(e.category)}</td><td>${money(e.amount)}</td><td>${esc(e.method)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Chưa ghi nhận khoản chi.</td></tr>';
+
 }
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
-document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),imei=String(f.get('imei')||'').trim();if(imei&&db.products.some(p=>p.imei===imei)){alert('IMEI/Serial này đã tồn tại trong danh sách.');return}db.products.push({id:crypto.randomUUID(),name:f.get('name'),imei,cost:Number(f.get('cost')),price:Number(f.get('price')||0),condition:f.get('condition'),supplier:f.get('supplier'),note:f.get('note'),sold:false});e.target.reset();save();alert('Đã nhập hàng vào kho.')});
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),imei=String(f.get('imei')||'').trim();if(imei&&db.products.some(p=>p.imei===imei)){alert('IMEI/Serial này đã tồn tại trong danh sách.');return}db.products.push({id:uid(),name:f.get('name'),imei,cost:Number(f.get('cost')),price:Number(f.get('price')||0),condition:f.get('condition'),supplier:f.get('supplier'),note:f.get('note'),sold:false});e.target.reset();save();alert('Đã nhập hàng vào kho.')});
 function removeProduct(id){if(confirm('Xóa mặt hàng này khỏi kho?')){db.products=db.products.filter(p=>p.id!==id);save()}}
 document.getElementById('saleProduct').addEventListener('change',e=>{let p=db.products.find(x=>x.id===e.target.value);if(p)document.querySelector('#saleForm [name=price]').value=p.price||''});
-document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),p=db.products.find(x=>x.id===f.get('product'));if(!p||p.sold){alert('Sản phẩm không còn trong kho.');return}let price=Number(f.get('price')),paid=Number(f.get('paid')||0);if(paid>price){alert('Số tiền đã thu không thể lớn hơn giá bán.');return}db.sales.push({id:crypto.randomUUID(),productId:p.id,name:p.name,imei:p.imei,cost:Number(p.cost),price,paid,customer:f.get('customer'),phone:f.get('phone'),note:f.get('note'),date:new Date().toISOString()});p.sold=true;e.target.reset();save();alert('Đã ghi nhận phiếu bán hàng.')});
-document.getElementById('partnerForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.partners.push({id:crypto.randomUUID(),name:f.get('name'),phone:f.get('phone'),type:f.get('type')});e.target.reset();save();alert('Đã lưu đối tác.')});
+document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),p=db.products.find(x=>x.id===f.get('product'));if(!p||p.sold){alert('Sản phẩm không còn trong kho.');return}let price=Number(f.get('price')),paid=Number(f.get('paid')||0);if(!Number.isFinite(price)||price<=0){alert('Vui lòng nhập giá bán lớn hơn 0.');return}if(!Number.isFinite(paid)||paid<0||paid>price){alert('Số tiền đã thu phải từ 0 và không lớn hơn giá bán.');return}const saleId=uid(),saleDate=new Date().toISOString(),customer=String(f.get('customer')||'').trim()||'Khách lẻ';
+ db.sales.push({id:saleId,productId:p.id,name:p.name,imei:p.imei,cost:Number(p.cost),price,paid,customer,phone:f.get('phone'),note:f.get('note'),date:saleDate});
+ db.debts.push({id:'sale-'+saleId,saleId,customer,phone:f.get('phone')||'',description:p.name,total:price,dueDate:'',note:f.get('note')||'',date:saleDate,payments:paid?[{id:uid(),amount:paid,date:saleDate,method:'Tiền khách trả khi mua',note:'Thu khi lập phiếu bán'}]:[]});
+ p.sold=true;e.target.reset();save();alert('Đã ghi nhận phiếu bán hàng.')});
+document.getElementById('debtForm').addEventListener('submit',e=>{
+ e.preventDefault();let f=new FormData(e.target),total=Number(f.get('total')),initial=Number(f.get('initialPaid')||0);
+ if(initial>total){alert('Tiền trả trước không thể lớn hơn tổng tiền.');return}
+ const date=new Date().toISOString();
+ db.debts.push({id:uid(),customer:String(f.get('customer')).trim(),phone:f.get('phone')||'',description:String(f.get('description')).trim(),total,dueDate:f.get('dueDate')||'',note:f.get('note')||'',date,payments:initial?[{id:uid(),amount:initial,date,method:'Tiền trả trước',note:'Thu khi ghi nhận công nợ'}]:[]});
+ e.target.reset();save();alert('Đã lưu khoản công nợ khách hàng.');
+});
+document.getElementById('paymentDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('paymentForm').addEventListener('submit',e=>{
+ e.preventDefault();let f=new FormData(e.target),d=db.debts.find(x=>x.id===f.get('debtId')),amount=Number(f.get('amount'));
+ if(!d){alert('Vui lòng chọn khoản công nợ.');return}
+ const paid=(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0),remain=Number(d.total)-paid;
+ if(amount<=0||amount>remain){alert('Số tiền thu phải lớn hơn 0 và không vượt quá số còn nợ ('+money(remain)+').');return}
+ d.payments=d.payments||[];d.payments.push({id:uid(),amount,date:f.get('date')?new Date(f.get('date')+'T12:00:00').toISOString():new Date().toISOString(),method:f.get('method'),note:f.get('note')||''});
+ e.target.reset();document.getElementById('paymentDate').value=new Date().toISOString().slice(0,10);save();alert('Đã ghi nhận thanh toán.');
+});
+document.getElementById('debtSearch').addEventListener('input',render);
+document.getElementById('exportDebts').onclick=()=>{
+ const rows=[['Khách hàng','Số điện thoại','Nội dung','Tổng nợ','Đã thanh toán','Còn nợ','Ngày hẹn','Ghi chú'],...db.debts.map(d=>{let paid=(d.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0);return[d.customer,d.phone,d.description,d.total,paid,Math.max(0,d.total-paid),d.dueDate,d.note]})];
+ download('cong_no_NGOC_DAC_MOBILE.csv',csv(rows),'text/csv;charset=utf-8');
+};
+document.getElementById('repairForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),price=Number(f.get('price')||0),paid=Number(f.get('paid')||0);if(!Number.isFinite(price)||price<0||!Number.isFinite(paid)||paid<0||paid>price){alert('Số tiền đã thu phải từ 0 và không lớn hơn chi phí dự kiến.');return}db.repairs.push({id:uid(),customer:String(f.get('customer')).trim(),phone:f.get('phone')||'',device:String(f.get('device')).trim(),imei:f.get('imei')||'',type:f.get('type'),dueDate:f.get('dueDate')||'',price,paid,status:f.get('status'),description:f.get('description')||'',date:new Date().toISOString()});e.target.reset();save();alert('Đã lưu phiếu tiếp nhận.');});
+function updateRepair(id,status){let r=db.repairs.find(x=>x.id===id);if(r){r.status=status;save()}}
+document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('expenseForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.expenses.push({id:uid(),description:String(f.get('description')).trim(),amount:Number(f.get('amount')),date:f.get('date')?new Date(f.get('date')+'T12:00:00').toISOString():new Date().toISOString(),category:f.get('category'),method:f.get('method'),note:f.get('note')||''});e.target.reset();document.getElementById('expenseDate').value=new Date().toISOString().slice(0,10);save();alert('Đã lưu khoản chi.');});
+document.getElementById('exportRepairs').onclick=()=>download('bao_hanh_sua_chua_NGOC_DAC_MOBILE.csv',csv([['Ngày','Khách','SĐT','Thiết bị','IMEI','Loại','Nội dung','Chi phí','Đã thu','Trạng thái','Ngày hẹn'],...db.repairs.map(r=>[r.date,r.customer,r.phone,r.device,r.imei,r.type,r.description,r.price,r.paid,r.status,r.dueDate])]),'text/csv;charset=utf-8');
+document.getElementById('exportFinance').onclick=()=>download('thu_chi_NGOC_DAC_MOBILE.csv',csv([['Ngày','Loại','Nội dung','Số tiền','Nhóm','Hình thức'],...db.debts.flatMap(d=>(d.payments||[]).map(p=>[p.date,'Thu tiền',d.customer+' - '+d.description,p.amount,'Thanh toán công nợ',p.method])),...db.repairs.filter(r=>Number(r.paid||0)>0).map(r=>[r.date,'Thu sửa chữa',r.customer+' - '+r.device,r.paid,r.type,'Tiền đã thu khi tiếp nhận']),...db.expenses.map(e=>[e.date,'Chi tiền',e.description,e.amount,e.category,e.method])]),'text/csv;charset=utf-8');
+document.getElementById('partnerForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.partners.push({id:uid(),name:f.get('name'),phone:f.get('phone'),type:f.get('type')});e.target.reset();save();alert('Đã lưu đối tác.')});
 function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 document.getElementById('backup').onclick=()=>download('NGOC_DAC_MOBILE_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json');
 document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreFile').click();
-document.getElementById('restoreFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.partners))throw Error();if(confirm('Phục hồi sẽ thay dữ liệu hiện tại trên thiết bị. Tiếp tục?')){db=x;save();alert('Đã phục hồi dữ liệu.')}}catch(err){alert('File sao lưu không hợp lệ.')}e.target.value=''};
+document.getElementById('restoreFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!x||typeof x!=='object'||!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.partners))throw Error();if(confirm('Phục hồi sẽ thay dữ liệu hiện tại trên thiết bị. Tiếp tục?')){db=normalize(x);save();alert('Đã phục hồi dữ liệu.')}}catch(err){alert('File sao lưu không hợp lệ.')}e.target.value=''};
 function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
 document.getElementById('exportProducts').onclick=()=>download('hang_hoa_NDM.csv',csv([['Tên hàng','IMEI','Giá nhập','Giá bán','Tình trạng','Đã bán'],...db.products.map(p=>[p.name,p.imei,p.cost,p.price,p.condition,p.sold?'Có':'Không'])]),'text/csv;charset=utf-8');
-document.getElementById('exportSales').onclick=()=>download('ban_hang_NDM.csv',csv([['Ngày','Sản phẩm','IMEI','Khách hàng','SĐT','Giá vốn','Giá bán','Đã thu','Lãi gộp'],...db.sales.map(s=>[s.date,s.name,s.imei,s.customer,s.phone,s.cost,s.price,s.paid,s.price-s.cost])]),'text/csv;charset=utf-8');
+document.getElementById('exportSales').onclick=()=>download('ban_hang_NDM.csv',csv([['Ngày','Sản phẩm','IMEI','Khách hàng','SĐT','Giá vốn','Giá bán','Đã thu khi bán','Còn nợ','Lãi gộp'],...db.sales.map(s=>[s.date,s.name,s.imei,s.customer,s.phone,s.cost,s.price,s.paid,s.price-s.paid,s.price-s.cost])]),'text/csv;charset=utf-8');
 render();
 </script>
 </body></html>
