@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b73">
+<title>NGỌC ĐẮC MOBILE — Quản lý cửa hàng</title>
+<style>
+:root{--navy:#173b73;--blue:#2563eb;--bg:#f3f6fb;--ink:#182338;--muted:#66748a;--line:#e1e7f0;--white:#fff;--green:#12805c;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#102b56,#2563eb);color:white;padding:20px 18px 22px}
+.brand{font-size:21px;font-weight:850;letter-spacing:.4px}.sub{opacity:.8;font-size:11px;letter-spacing:1.6px;margin-top:3px}
+.wrap{max-width:1050px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-7px}
+.stat,.panel,.tile{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:0 3px 14px #16345b0a}
+.stat{padding:13px}.stat small{color:var(--muted);display:block}.stat strong{font-size:20px;display:block;margin-top:5px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:17px 0}
+nav button{border:1px solid var(--line);background:white;color:#40516b;border-radius:12px;padding:11px 5px;font-weight:650}
+nav button.active{background:#e8f0ff;border-color:#9dbbfa;color:#174da7}
+.panel{padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;color:var(--muted);font-size:12px;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #d6deea;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+textarea{min-height:68px;resize:vertical}
+.field{margin-bottom:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.primary,button.secondary,button.danger{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#eaf0fa;color:#23416f}.danger{background:#fff0ee;color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 7px;vertical-align:top}th{color:var(--muted);font-weight:650}
+.tablewrap{overflow:auto}.muted{color:var(--muted)}.pill{display:inline-block;background:#edf4ff;color:#2457a6;border-radius:20px;padding:3px 8px;font-size:11px}
+.hidden{display:none}.notice{background:#fff8e6;border:1px solid #f1dfad;color:#765313;border-radius:11px;padding:11px;font-size:13px;margin-bottom:13px}
+.empty{padding:20px;text-align:center;color:var(--muted)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 0 28px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:11px;padding:10px 2px}.grid{grid-template-columns:1fr}.wrap{padding:12px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NGỌC ĐẮC MOBILE</div><div class="sub">HỆ THỐNG QUẢN LÝ CỬA HÀNG • OFFLINE</div></header>
+<main class="wrap">
+<div class="notice"><b>Bản khởi đầu:</b> dữ liệu được lưu trên thiết bị đang sử dụng. Windows và iPhone/iPad chưa tự đồng bộ với nhau. Hãy xuất bản sao lưu thường xuyên.</div>
+<section class="stats">
+ <div class="stat"><small>Mặt hàng trong kho</small><strong id="stockCount">0</strong></div>
+ <div class="stat"><small>Giá trị vốn tồn kho</small><strong id="stockValue">0 đ</strong></div>
+ <div class="stat"><small>Doanh thu ghi nhận</small><strong id="revenue">0 đ</strong></div>
+</section>
+<nav>
+ <button class="active" data-tab="overview">Tổng quan</button><button data-tab="inventory">Hàng hóa</button><button data-tab="sales">Bán hàng</button><button data-tab="partners">Đối tác</button>
+</nav>
+<section id="overview" class="tab">
+ <div class="panel"><h2>Trung tâm nghiệp vụ</h2><div class="grid">
+  <div class="tile" style="padding:13px"><b>📦 Nhập hàng</b><div class="muted">Ghi nhận máy và IMEI</div></div>
+  <div class="tile" style="padding:13px"><b>🧾 Bán hàng</b><div class="muted">Lập phiếu bán, tính lãi</div></div>
+  <div class="tile" style="padding:13px"><b>👥 Đối tác</b><div class="muted">Khách hàng, nhà cung cấp</div></div>
+  <div class="tile" style="padding:13px"><b>💾 Sao lưu</b><div class="muted">Xuất/nhập dữ liệu</div></div>
+ </div></div>
+ <div class="panel"><div class="toolbar"><h2>Giao dịch gần đây</h2><span class="pill">Lưu trên thiết bị</span></div><div id="recent" class="empty">Chưa có giao dịch.</div></div>
+ <div class="panel"><h2>Sao lưu & phục hồi</h2><p class="muted">Tạo file JSON để khôi phục đầy đủ dữ liệu. Xuất CSV để mở bằng Excel.</p><div class="actions"><button class="primary" id="backup">Tải bản sao lưu</button><button class="secondary" id="restoreBtn">Phục hồi bản sao</button><input id="restoreFile" type="file" accept=".json,application/json" class="hidden"></div><div class="actions"><button class="secondary" id="exportProducts">Xuất hàng hóa CSV</button><button class="secondary" id="exportSales">Xuất bán hàng CSV</button></div></div>
+</section>
+<section id="inventory" class="tab hidden">
+ <div class="panel"><h2>Nhập hàng / thêm máy</h2>
+ <form id="productForm"><div class="grid">
+  <div class="field"><label>Tên máy / hàng hóa *</label><input name="name" required placeholder="iPhone 14 Pro Max 256GB"></div>
+  <div class="field"><label>IMEI / Serial</label><input name="imei" placeholder="Nhập IMEI nếu có"></div>
+  <div class="field"><label>Giá nhập (đ) *</label><input name="cost" type="number" min="0" required></div>
+  <div class="field"><label>Giá bán dự kiến (đ)</label><input name="price" type="number" min="0"></div>
+  <div class="field"><label>Tình trạng</label><select name="condition"><option>Máy cũ</option><option>Máy mới</option><option>Máy lỗi / xác</option><option>Phụ kiện</option></select></div>
+  <div class="field"><label>Nhà cung cấp</label><input name="supplier" placeholder="Tên / số điện thoại"></div>
+ </div><div class="field"><label>Ghi chú</label><textarea name="note"></textarea></div><button class="primary">Lưu vào kho</button></form></div>
+ <div class="panel"><div class="toolbar"><h2>Danh sách hàng hóa</h2><span class="pill" id="productTotal">0 mặt hàng</span></div><div class="tablewrap"><table><thead><tr><th>Hàng hóa / IMEI</th><th>Giá nhập</th><th>Giá bán</th><th>Trạng thái</th><th></th></tr></thead><tbody id="products"></tbody></table></div></div>
+</section>
+<section id="sales" class="tab hidden">
+ <div class="panel"><h2>Lập phiếu bán hàng</h2><form id="saleForm"><div class="field"><label>Chọn hàng còn trong kho *</label><select name="product" id="saleProduct" required></select></div><div class="grid">
+ <div class="field"><label>Khách hàng</label><input name="customer" placeholder="Tên khách"></div>
+ <div class="field"><label>Số điện thoại</label><input name="phone" inputmode="tel"></div>
+ <div class="field"><label>Giá bán thực tế (đ) *</label><input name="price" type="number" min="0" required></div>
+ <div class="field"><label>Đã thu (đ)</label><input name="paid" type="number" min="0" value="0"></div>
+ </div><div class="field"><label>Ghi chú</label><textarea name="note"></textarea></div><button class="primary">Xác nhận bán hàng</button></form></div>
+ <div class="panel"><h2>Lịch sử bán hàng</h2><div class="tablewrap"><table><thead><tr><th>Ngày</th><th>Sản phẩm / khách</th><th>Giá bán</th><th>Lãi gộp</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+</section>
+<section id="partners" class="tab hidden">
+ <div class="panel"><h2>Thêm đối tác</h2><form id="partnerForm"><div class="grid"><div class="field"><label>Tên đối tác *</label><input name="name" required></div><div class="field"><label>Số điện thoại</label><input name="phone" inputmode="tel"></div><div class="field"><label>Loại</label><select name="type"><option>Khách hàng</option><option>Nhà cung cấp</option><option>Đối tác sửa chữa</option></select></div></div><button class="primary">Lưu đối tác</button></form></div>
+ <div class="panel"><h2>Danh sách đối tác</h2><div class="tablewrap"><table><thead><tr><th>Tên</th><th>Điện thoại</th><th>Loại</th></tr></thead><tbody id="partnersRows"></tbody></table></div></div>
+</section>
+<footer>NGỌC ĐẮC MOBILE • Bản khởi đầu quản lý offline</footer>
+</main>
+<script>
+const KEY='ndm_offline_v1';
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{products:[],sales:[],partners:[]}}catch(e){return{products:[],sales:[],partners:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+' đ';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ const available=db.products.filter(p=>!p.sold);
+ document.getElementById('stockCount').textContent=available.length;
+ document.getElementById('stockValue').textContent=money(available.reduce((a,p)=>a+Number(p.cost),0));
+ document.getElementById('revenue').textContent=money(db.sales.reduce((a,s)=>a+Number(s.price),0));
+ document.getElementById('productTotal').textContent=db.products.length+' mặt hàng';
+ document.getElementById('products').innerHTML=db.products.length?db.products.map(p=>`<tr><td><b>${esc(p.name)}</b><br><small>${esc(p.imei||'Không có IMEI')}</small></td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${p.sold?'<span class="pill">Đã bán</span>':'<span class="pill">Trong kho</span>'}</td><td>${p.sold?'':`<button class="danger" onclick="removeProduct('${p.id}')">Xóa</button>`}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Chưa có hàng hóa.</td></tr>';
+ const sel=document.getElementById('saleProduct');let old=sel.value;sel.innerHTML='<option value="">-- Chọn sản phẩm --</option>'+available.map(p=>`<option value="${p.id}">${esc(p.name)} ${p.imei?'• '+esc(p.imei):''} — ${money(p.price)}</option>`).join('');if(available.some(p=>p.id===old))sel.value=old;
+ document.getElementById('salesRows').innerHTML=db.sales.length?db.sales.slice().reverse().map(s=>`<tr><td>${new Date(s.date).toLocaleDateString('vi-VN')}</td><td><b>${esc(s.name)}</b><br>${esc(s.customer||'Khách lẻ')}</td><td>${money(s.price)}</td><td>${money(s.price-s.cost)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Chưa có phiếu bán.</td></tr>';
+ document.getElementById('partnersRows').innerHTML=db.partners.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.phone)}</td><td>${esc(p.type)}</td></tr>`).join('')||'<tr><td colspan="3" class="empty">Chưa có đối tác.</td></tr>';
+ const recent=db.sales.slice(-5).reverse();document.getElementById('recent').innerHTML=recent.length?recent.map(s=>`<p><b>${esc(s.name)}</b> — ${money(s.price)} <span class="muted">(${new Date(s.date).toLocaleDateString('vi-VN')})</span></p>`).join(''):'Chưa có giao dịch.';
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.tab').forEach(x=>x.classList.add('hidden'));document.getElementById(b.dataset.tab).classList.remove('hidden')}));
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),imei=String(f.get('imei')||'').trim();if(imei&&db.products.some(p=>p.imei===imei)){alert('IMEI/Serial này đã tồn tại trong danh sách.');return}db.products.push({id:crypto.randomUUID(),name:f.get('name'),imei,cost:Number(f.get('cost')),price:Number(f.get('price')||0),condition:f.get('condition'),supplier:f.get('supplier'),note:f.get('note'),sold:false});e.target.reset();save();alert('Đã nhập hàng vào kho.')});
+function removeProduct(id){if(confirm('Xóa mặt hàng này khỏi kho?')){db.products=db.products.filter(p=>p.id!==id);save()}}
+document.getElementById('saleProduct').addEventListener('change',e=>{let p=db.products.find(x=>x.id===e.target.value);if(p)document.querySelector('#saleForm [name=price]').value=p.price||''});
+document.getElementById('saleForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target),p=db.products.find(x=>x.id===f.get('product'));if(!p||p.sold){alert('Sản phẩm không còn trong kho.');return}let price=Number(f.get('price')),paid=Number(f.get('paid')||0);if(paid>price){alert('Số tiền đã thu không thể lớn hơn giá bán.');return}db.sales.push({id:crypto.randomUUID(),productId:p.id,name:p.name,imei:p.imei,cost:Number(p.cost),price,paid,customer:f.get('customer'),phone:f.get('phone'),note:f.get('note'),date:new Date().toISOString()});p.sold=true;e.target.reset();save();alert('Đã ghi nhận phiếu bán hàng.')});
+document.getElementById('partnerForm').addEventListener('submit',e=>{e.preventDefault();let f=new FormData(e.target);db.partners.push({id:crypto.randomUUID(),name:f.get('name'),phone:f.get('phone'),type:f.get('type')});e.target.reset();save();alert('Đã lưu đối tác.')});
+function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+document.getElementById('backup').onclick=()=>download('NGOC_DAC_MOBILE_backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(db,null,2),'application/json');
+document.getElementById('restoreBtn').onclick=()=>document.getElementById('restoreFile').click();
+document.getElementById('restoreFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!Array.isArray(x.products)||!Array.isArray(x.sales)||!Array.isArray(x.partners))throw Error();if(confirm('Phục hồi sẽ thay dữ liệu hiện tại trên thiết bị. Tiếp tục?')){db=x;save();alert('Đã phục hồi dữ liệu.')}}catch(err){alert('File sao lưu không hợp lệ.')}e.target.value=''};
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+document.getElementById('exportProducts').onclick=()=>download('hang_hoa_NDM.csv',csv([['Tên hàng','IMEI','Giá nhập','Giá bán','Tình trạng','Đã bán'],...db.products.map(p=>[p.name,p.imei,p.cost,p.price,p.condition,p.sold?'Có':'Không'])]),'text/csv;charset=utf-8');
+document.getElementById('exportSales').onclick=()=>download('ban_hang_NDM.csv',csv([['Ngày','Sản phẩm','IMEI','Khách hàng','SĐT','Giá vốn','Giá bán','Đã thu','Lãi gộp'],...db.sales.map(s=>[s.date,s.name,s.imei,s.customer,s.phone,s.cost,s.price,s.paid,s.price-s.cost])]),'text/csv;charset=utf-8');
+render();
+</script>
+</body></html>
